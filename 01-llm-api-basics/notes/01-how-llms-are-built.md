@@ -86,12 +86,3 @@ No code in these notes.
    Answer: 2+2. 27×14 needs System 2.
 5. In the LLM OS diagram, what maps to RAM and what maps to disk?
    Answer: the context window is RAM, the file system (+ embeddings) is disk.
-
-## Gaps
-- "Train on high quality data ex 100 files" is unclear. [added] My recollection is that the video says around 100,000 conversations, not files. Check the video.
-- "Every year" is attached to stage 1 only. Confirm against the video, since stage 2 is a loop and may run far more often.
-- The numbers are not tied to a model. [added] I believe they describe a Llama 2 70B example, so treat them as one example, not constants.
-- The first label type is never named. I assumed it means ideal written answers.
-- RLHF is credited to OpenAI in the notes. Verify before quoting, since the method is broader than one company.
-- "Web scrapping" under tools probably means browsing or search. Confirm.
-- Dictation fixes I made: "Daya" to data, "Fine tine" to fine-tune, "6000 GP" to GPUs.
