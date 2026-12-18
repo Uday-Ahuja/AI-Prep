@@ -76,12 +76,3 @@ No code in these notes.
    Answer: ask Bard about a shared doc, the doc injects a prompt, Bard encodes personal data into an image URL, the attacker's server receives it by GET request.
 5. How does a backdoor attack get into a model, and what does it do?
    Answer: trigger text is planted in scraped training pages. At test time the trigger phrase makes the output random or changed in a specific way.
-
-## Gaps
-- The notes headed the napalm example "Vector attacks". It is a roleplay jailbreak, so I used that name. Confirm.
-- The panda noise example has no mechanism in the notes. Add what the video says.
-- The notes say "cut down a sign". [added] The video example may be a stop sign. Verify.
-- [added] All examples come from a 2023 talk about models of that time. Most are patched, so do not present them as current.
-- No defences are listed apart from CSP and multilingual training. Add from the video or your own reading.
-- The data poisoning tasks are listed with no detail on what was attacked. Check the video.
-- Dictation fixes I made: "Nepal" to napalm, "Bar" to Bard, "tax" to text, "prompt injunction" to prompt injection, "64 encoding" to base64, "Google app scripts" to Google Apps Script.
