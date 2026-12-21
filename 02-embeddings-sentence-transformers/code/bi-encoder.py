@@ -20,3 +20,6 @@ query_embedding = model.encode(query)
 
 print("Document embeddings shape:", document_embeddings.shape)
 print("Query embedding shape:", query_embedding.shape)
+
+scores = model.similarity(query_embedding, document_embeddings)
+print('Score: ',scores)
