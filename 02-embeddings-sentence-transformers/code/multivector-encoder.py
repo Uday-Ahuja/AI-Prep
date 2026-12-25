@@ -12,3 +12,4 @@ d_emb = model.encode_document(
 
 scores = model.similarity(q_emb, d_emb)
 print('Scores: ',scores)
+# The output is a matrix of token-level vectors rather than one vector per text.
