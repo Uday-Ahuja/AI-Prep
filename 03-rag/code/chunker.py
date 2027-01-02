@@ -58,19 +58,21 @@ def split_long(body, budget):
     pieces.append("\n\n".join(current))
     return pieces
 
-chunks = []
-for path in sorted(notes_dir.rglob("*.md")):
-    file = str(path.relative_to(notes_dir))
-    for heading, body in split_by_headings(path.read_text(encoding="utf-8")):
-        heading = heading or path.stem
-        for piece in split_long(body, MAX_TOKENS - count_tokens(heading)):
-            chunks.append({"file": file, "heading": heading,
-                           "text": f"{heading}\n{piece}"})
+def build_chunks():
+    chunks = []
+    for path in sorted(notes_dir.rglob("*.md")):
+        file = str(path.relative_to(notes_dir))
+        for heading, body in split_by_headings(path.read_text(encoding="utf-8")):
+            heading = heading or path.stem
+            for piece in split_long(body, MAX_TOKENS - count_tokens(heading)):
+                chunks.append({"file": file, "heading": heading,
+                               "text": f"{heading}\n{piece}"})
+    return chunks
 
-print("Chunks:", len(chunks))
-print("Largest:", max(count_tokens(c["text"]) for c in chunks))
-for c in chunks[::max(1, len(chunks) // 5)][:5]:
-    print(f"\n--- {c['file']} | {c['heading']}\n{c['text']}")
-print("\nSMALLEST:")
-for c in sorted(chunks, key=lambda c: count_tokens(c["text"]))[:5]:
-    print(f"\n--- {c['file']}\n{c['text']}")
+if __name__ == "__main__":
+    chunks = build_chunks()
+    print("Chunks:", len(chunks))
+    print("Largest:", max(count_tokens(c["text"]) for c in chunks))
+    print("\nSMALLEST:")
+    for c in sorted(chunks, key=lambda c: count_tokens(c["text"]))[:5]:
+        print(f"\n--- {c['file']}\n{c['text']}")

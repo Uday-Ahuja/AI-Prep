@@ -34,3 +34,7 @@ data/
 .AppleDouble
 .Spotlight-V100
 .Trashes
+
+
+03-rag/config.json
+03-rag/chroma_db/
